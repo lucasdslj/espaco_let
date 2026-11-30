@@ -26,7 +26,7 @@ async function expirarReservasVencidas() {
 
 async function iniciar() {
     // Nesta etapa a API é de desenvolvimento e atende somente neste computador.
-    servidor = criarApp(banco).listen(porta, "127.0.0.1", () => {
+    servidor = criarApp(banco).listen(porta, "0.0.0.0", () => {
         console.log(`API disponível em http://127.0.0.1:${porta}/api/health`);
         if (!process.env.DATABASE_URL && !(process.env.PGDATABASE && process.env.PGUSER)) {
             console.log("Configure backend/.env para habilitar as consultas ao PostgreSQL.");
